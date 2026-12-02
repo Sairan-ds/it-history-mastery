@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>История современного IT — От реле до AI-кластеров</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть навигацию" title="Навигация">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="/" class="hub-back-link" id="hubBackLink" title="Вернуться в каталог курсов" aria-label="Все курсы"><span aria-hidden="true">←</span><span class="hub-back-text"> Все курсы</span></a>
+      <a href="#overview" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">IT</span>
+        <span class="brand-text">
+          <span class="brand-title">История современного IT</span>
+          <span class="brand-sub">1936 → 2026 · Причины и прорывы</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Поиск: PostgreSQL, кэш, C10K, Git..." autocomplete="off" />
+        <kbd class="kbd">/</kbd>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="progress-pill" id="headerProgress" title="Ваш прогресс по курсу">
+        <span class="progress-pill-text">0 / 44</span>
+        <span class="progress-pill-bar"><span class="progress-pill-fill" style="width: 0%"></span></span>
+      </div>
+      <button class="icon-btn" id="notesToggleBtn" aria-label="Личные заметки" title="Заметки к уроку (N)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему (T)">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Содержание курса">
+      <div class="sidebar-top">
+        <div class="sidebar-primary-nav">
+          <button class="nav-overview-btn" id="overviewNavBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>Карта эпох</span>
+          </button>
+          <button class="nav-overview-btn" id="timelineNavBtn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Лента 1936–2026</span>
+          </button>
+        </div>
+        <div class="sidebar-filters" id="sidebarFilters">
+          <button class="filter-chip active" data-filter="all">Все</button>
+          <button class="filter-chip" data-filter="ready">Готовые</button>
+          <button class="filter-chip" data-filter="done">Пройдено</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main" id="mainContent" tabindex="-1"></main>
+
+    <aside class="right-rail" id="rightRail" aria-label="Навигация по уроку">
+      <div class="rail-sticky">
+        <div class="toc-block" id="tocBlock">
+          <div class="rail-heading">В этом уроке</div>
+          <nav class="toc-list" id="tocList"></nav>
+        </div>
+
+        <div class="shortcuts-block">
+          <div class="rail-heading">Клавиши</div>
+          <div class="shortcut-row"><kbd>/</kbd><span>Поиск по курсу</span></div>
+          <div class="shortcut-row"><kbd>N</kbd><span>Открыть заметки</span></div>
+          <div class="shortcut-row"><kbd>T</kbd><span>Светлая / тёмная тема</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Личные заметки к уроку" aria-hidden="true">
+    <div class="notes-header">
+      <div>
+        <div class="notes-eyebrow">Конспект в localStorage</div>
+        <h3 class="notes-title" id="notesTitle">Заметки к уроку</h3>
+      </div>
+      <button class="icon-btn" id="notesCloseBtn" aria-label="Закрыть заметки">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="notes-body">
+      <textarea id="notesTextarea" placeholder="Выписывайте связки «проблема → решение», аналогии со своим стеком и вопросы для дальнейшего изучения..."></textarea>
+    </div>
+    <div class="notes-footer">
+      <span class="notes-status" id="notesStatus">Сохраняется автоматически</span>
+      <button class="btn btn-sm btn-secondary" id="exportNotesBtn">Экспорт .md</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="lessons/registry.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="lessons/01-from-relays-to-von-neumann.js"></script>
+  <script src="lessons/02-memory-wall-and-cpu-cache.js"></script>
+  <script src="lessons/03-birth-of-operating-systems.js"></script>
+  <script src="lessons/04-unix-and-c-philosophy.js"></script>
+  <script src="lessons/05-compilers-abstractions-and-gc.js"></script>
+  <script src="lessons/06-personal-computers-and-gui.js"></script>
+  <script src="lessons/07-arpanet-and-packet-switching.js"></script>
+  <script src="lessons/08-tcp-ip-and-dns.js"></script>
+  <script src="lessons/09-world-wide-web-and-http.js"></script>
+  <script src="lessons/10-cryptography-tls-and-trust.js"></script>
+  <script src="lessons/11-browser-wars-and-javascript.js"></script>
+  <script src="lessons/12-before-sql-hierarchical-to-relational.js"></script>
+  <script src="lessons/13-btree-wal-and-acid.js"></script>
+  <script src="lessons/14-oracle-mysql-and-lamp-era.js"></script>
+  <script src="lessons/15-why-postgresql-won.js"></script>
+  <script src="lessons/16-indexes-query-planners-and-mvcc.js"></script>
+  <script src="lessons/17-oltp-vs-olap-columnar-revolution.js"></script>
+  <script src="lessons/18-c10k-apache-to-nginx.js"></script>
+  <script src="lessons/19-birth-of-caching-memcached-and-redis.js"></script>
+  <script src="lessons/20-cdn-and-edge-akamaization.js"></script>
+  <script src="lessons/21-load-balancers-and-stateless-web.js"></script>
+  <script src="lessons/22-async-queues-and-kafka.js"></script>
+  <script src="lessons/23-ajax-spa-and-api-economy.js"></script>
+  <script src="lessons/24-google-papers-gfs-mapreduce-bigtable.js"></script>
+  <script src="lessons/25-cap-dynamo-and-cassandra.js"></script>
+  <script src="lessons/26-why-mongodb-was-invented.js"></script>
+  <script src="lessons/27-lsm-trees-and-write-heavy-world.js"></script>
+  <script src="lessons/28-consensus-paxos-zookeeper-raft.js"></script>
+  <script src="lessons/29-newsql-and-spanner.js"></script>
+  <script src="lessons/30-virtualization-and-aws-revolution.js"></script>
+  <script src="lessons/31-linux-namespaces-and-docker.js"></script>
+  <script src="lessons/32-borg-to-kubernetes.js"></script>
+  <script src="lessons/33-monolith-soa-microservices.js"></script>
+  <script src="lessons/34-observability-sre-and-chaos.js"></script>
+  <script src="lessons/35-vcs-cvs-svn-to-git.js"></script>
+  <script src="lessons/36-waterfall-agile-and-cicd.js"></script>
+  <script src="lessons/37-open-source-and-package-ecosystems.js"></script>
+  <script src="lessons/38-modern-languages-go-rust-typescript.js"></script>
+  <script src="lessons/39-mobile-revolution-and-edge-sync.js"></script>
+  <script src="lessons/40-gpu-cuda-and-alexnet-2012.js"></script>
+  <script src="lessons/41-transformers-and-scaling-laws.js"></script>
+  <script src="lessons/42-modern-data-stack-lakehouse.js"></script>
+  <script src="lessons/43-llm-era-rag-agents-and-inference.js"></script>
+  <script src="lessons/44-recurring-cycles-of-it.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
